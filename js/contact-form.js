@@ -176,7 +176,7 @@ function sendEmail(formData) {
     // 3. Paste that URL below, replacing the placeholder
     // 4. Your FIRST real submission will trigger a one-time "confirm your form" email
     //    from Formspree — click confirm, and every submission after that lands in your inbox.
-    const FORMSPREE_ENDPOINT = 'https://formspree.io/f/YOUR_FORM_ID';
+    const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xqpakvve';
 
     fetch(FORMSPREE_ENDPOINT, {
         method: 'POST',
