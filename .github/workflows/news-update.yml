@@ -9,6 +9,12 @@ on:
     - cron: '30 6 * * *'    # 06:30 UTC ≈ 12:15 Nepal Time
     - cron: '30 12 * * *'   # 12:30 UTC ≈ 18:15 Nepal Time
   workflow_dispatch: {}
+  push:
+    # Runs once automatically when this workflow or the fetch script is pushed,
+    # so the first batch of articles appears without any manual step.
+    paths:
+      - '.github/workflows/news-update.yml'
+      - 'scripts/update-news.mjs'
 
 permissions:
   contents: write
