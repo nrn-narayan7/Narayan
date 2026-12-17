@@ -1,0 +1,4 @@
+{
+  "_help": "Add your own featured articles here. Each entry is shown first, with an 'Editor's pick' badge, on the Articles page. Newest first. Fields: title, url, summary, image (optional), date (YYYY-MM-DD), source (optional, e.g. your own site name).",
+  "featured": []
+}

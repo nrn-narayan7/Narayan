@@ -33,6 +33,7 @@
           <li><a href="index.html">Home</a></li>
           <li><a href="about.html">About</a></li>
           <li><a href="loksewa.html">Loksewa Prep</a></li>
+          <li><a href="articles.html">Articles</a></li>
           <li><a href="news.html" class="active">News</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>
@@ -46,17 +47,35 @@
 
   <section class="page-header">
     <div class="container">
-      <h1 class="animate__animated animate__fadeInDown">Latest News & Articles</h1>
+      <h1 class="animate__animated animate__fadeInDown">News</h1>
+    </div>
+  </section>
+
+  <section class="trending-section" id="trending" aria-labelledby="tr-title">
+    <div class="container">
+      <div class="tr-head">
+        <div>
+          <h2 id="tr-title"><i class="fas fa-fire"></i>Trending now</h2>
+          <p class="tr-sub">The stories most outlets are covering right now, in Nepal and around the world. Each one opens on the original website.</p>
+        </div>
+        <div class="tr-tabs" id="tr-tabs" role="tablist" aria-label="Trending region"></div>
+      </div>
+      <div id="tr-body"><div class="loading-spinner"><i class="fas fa-spinner fa-pulse"></i><p>Loading trending stories...</p></div></div>
+      <div class="tr-foot">
+        <span id="tr-stamp"></span>
+        <a href="articles.html">Search all articles <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <hr class="tr-divider">
     </div>
   </section>
 
   <section class="contents-section">
     <div class="container">
-      <h2 class="section-heading animate__animated animate__fadeInUp">Stay Updated with the Latest Technological Developments</h2>
+      <h2 class="section-heading animate__animated animate__fadeInUp">Technology &amp; Geospatial Desk</h2>
 
       <div class="search-container animate__animated animate__fadeInUp">
         <div class="search-box">
-          <input type="text" id="news-search" placeholder="Search for articles...">
+          <input type="text" id="news-search" placeholder="Search tech &amp; geospatial articles...">
           <button id="search-button"><i class="fas fa-search"></i></button>
         </div>
         <div class="search-filters">
@@ -173,6 +192,7 @@
   </script>
 
   <!-- Load feeds (no CORS) then the news engine -->
+  <script src="js/trending.js"></script>
   <script src="js/feeds.js"></script>
   <script src="js/news-feed.js"></script>
   <!-- Keep your existing scripts if needed -->

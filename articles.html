@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Articles - Narayan Tripathi</title>
+  <meta name="description" content="Search the latest articles from Nepal and around the world. Featured stories, updated daily, opening on the original publisher's website.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="articles-styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="animations.css">
+  <script src="js/clean-url.js"></script>
+  <script src="js/image-fallback.js"></script>
+  <link href="img/icon.png" rel="icon">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <div class="logo">
+        <a href="index.html"><img src="images/narayan_profile.png" alt="Narayan Tripathi"></a>
+      </div>
+      <nav class="main-navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="loksewa.html">Loksewa Prep</a></li>
+          <li><a href="articles.html" class="active">Articles</a></li>
+          <li><a href="news.html">News</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="get-started">
+        <a href="contact.html" class="button">Get Started</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="page-header">
+    <div class="container">
+      <h1 class="animate__animated animate__fadeInDown">Articles</h1>
+    </div>
+  </section>
+
+  <main class="contents-section">
+    <div class="container">
+      <p class="ar-intro">Search headlines from Nepal and around the world, refreshed several times a day. Every article opens on the publisher's own website.</p>
+
+      <!-- Search + filters -->
+      <section class="ar-panel" aria-label="Search articles">
+        <form class="ar-search" id="ar-form" role="search" autocomplete="off">
+          <label class="ar-sr" for="ar-q">Search articles</label>
+          <i class="fas fa-search ar-search__icon" aria-hidden="true"></i>
+          <input id="ar-q" type="search" placeholder="Search articles…  try “budget”, “climate” or “बजेट”" spellcheck="false">
+          <button type="button" id="ar-clear" class="ar-search__clear" aria-label="Clear search" hidden><i class="fas fa-times"></i></button>
+          <kbd class="ar-search__hint" aria-hidden="true">/</kbd>
+        </form>
+
+        <div class="ar-chips" id="ar-chips" role="group" aria-label="Section"></div>
+
+        <div class="ar-filters">
+          <label class="ar-select"><span>Source</span>
+            <select id="ar-source"><option value="">All sources</option></select>
+          </label>
+          <label class="ar-select"><span>Language</span>
+            <select id="ar-lang">
+              <option value="">Any language</option>
+              <option value="en">English</option>
+              <option value="ne">नेपाली</option>
+            </select>
+          </label>
+          <label class="ar-select"><span>Date</span>
+            <select id="ar-range">
+              <option value="">Any time</option>
+              <option value="1">Last 24 hours</option>
+              <option value="7">Last 7 days</option>
+              <option value="30">Last 30 days</option>
+            </select>
+          </label>
+          <label class="ar-select"><span>Sort by</span>
+            <select id="ar-sort">
+              <option value="new">Newest first</option>
+              <option value="rel">Best match</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <!-- Featured -->
+      <section class="ar-featured" id="ar-featured" aria-labelledby="ar-featured-title" hidden>
+        <div class="ar-head">
+          <h2 id="ar-featured-title">Featured today</h2>
+          <span class="ar-head__note">Top stories, picked automatically each update</span>
+        </div>
+        <div class="ar-featured__grid" id="ar-featured-grid"></div>
+      </section>
+
+      <!-- Results -->
+      <section aria-labelledby="ar-results-title">
+        <div class="ar-head">
+          <h2 id="ar-results-title">Latest articles</h2>
+          <span class="ar-count" id="ar-count" role="status" aria-live="polite"></span>
+        </div>
+        <div class="ar-grid" id="ar-grid">
+          <p class="ar-state"><i class="fas fa-spinner fa-pulse"></i> Loading articles…</p>
+        </div>
+        <div class="ar-more">
+          <button type="button" class="button" id="ar-more" hidden>Show more articles</button>
+        </div>
+        <p class="ar-foot" id="ar-foot">
+          Headlines, short summaries and links come from each publisher's public RSS feed. Full articles open on the original website.
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 Narayan Prasad Tripathi. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/articles.js"></script>
+  <script src="js/animations.js"></script>
+</body>
+</html>

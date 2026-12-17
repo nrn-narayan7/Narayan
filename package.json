@@ -5,7 +5,8 @@
   "description": "narayantripathi.com.np — static site with an automated Loksewa Gorkhapatra MCQ updater.",
   "type": "module",
   "scripts": {
-    "update-gorkhapatra": "node scripts/update-gorkhapatra.mjs"
+    "update-gorkhapatra": "node scripts/update-gorkhapatra.mjs",
+    "update-news": "node scripts/update-news.mjs"
   },
   "engines": {
     "node": ">=20"
