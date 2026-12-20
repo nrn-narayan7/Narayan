@@ -1,13 +1,12 @@
 name: Update news feeds
 
-# Refreshes data/articles.json (the searchable Articles archive) and
-# data/trending.json (Trending Nepal / World on the News page) three times
-# a day, and can be run by hand from the Actions tab at any time.
+# Refreshes data/articles.json (the story archive behind the News page) and
+# data/trending.json (Trending Nepal / World on the News page) every 30 minutes, and
+# data/research.json (the scholarly Articles library) about twice a day. It can be run by hand
+# from the Actions tab at any time.
 on:
   schedule:
-    - cron: '30 0 * * *'    # 00:30 UTC ≈ 06:15 Nepal Time
-    - cron: '30 6 * * *'    # 06:30 UTC ≈ 12:15 Nepal Time
-    - cron: '30 12 * * *'   # 12:30 UTC ≈ 18:15 Nepal Time
+    - cron: '*/30 * * * *'   # every 30 minutes (GitHub may delay runs by a few minutes)
   workflow_dispatch: {}
   push:
     # Runs once automatically when this workflow or the fetch script is pushed,
@@ -15,6 +14,7 @@ on:
     paths:
       - '.github/workflows/news-update.yml'
       - 'scripts/update-news.mjs'
+      - 'scripts/update-research.mjs'
 
 permissions:
   contents: write
@@ -38,15 +38,23 @@ jobs:
       - name: Fetch feeds and rebuild data files
         run: node scripts/update-news.mjs
 
+      # Research papers from OpenAlex. Skips itself if the file is newer than ~11 hours.
+      # Optional: add a free OpenAlex API key as a repository secret named OPENALEX_API_KEY.
+      - name: Fetch research papers
+        run: node scripts/update-research.mjs
+        env:
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+
       - name: Commit and push if changed
         run: |
-          if git diff --quiet -- data/articles.json data/trending.json; then
+          FILES="data/articles.json data/trending.json data/research.json"
+          git add $FILES 2>/dev/null || true
+          if git diff --cached --quiet; then
             echo "No changes to commit."
             exit 0
           fi
           git config user.name "news-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add data/articles.json data/trending.json
-          git commit -m "chore: refresh news feeds"
+          git commit -m "chore: refresh news and research data"
           git pull --rebase --autostash origin "${GITHUB_REF_NAME}" || true
           git push

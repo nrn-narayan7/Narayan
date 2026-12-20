@@ -57,11 +57,11 @@ const SOURCES = [
   { id: 'ok-en',     name: 'Onlinekhabar English',  url: 'https://english.onlinekhabar.com/feed',          section: 'nepal', lang: 'en' },
   { id: 'tht',       name: 'The Himalayan Times',   url: 'https://thehimalayantimes.com/rssFeed/14',       section: 'nepal', lang: 'en' },
   { id: 'ktm-trib',  name: 'Kathmandu Tribune',     url: 'https://kathmandutribune.com/feed/',             section: 'nepal', lang: 'en' },
+  { id: 'khabarhub', name: 'Khabarhub English',    url: 'https://english.khabarhub.com/feed/',            section: 'nepal', lang: 'en' },
   // Nepal, Nepali
   { id: 'ok-ne',     name: 'अनलाइनखबर',              url: 'https://www.onlinekhabar.com/feed',              section: 'nepal', lang: 'ne' },
   { id: 'setopati',  name: 'सेतोपाटी',                url: 'https://www.setopati.com/feed',                  section: 'nepal', lang: 'ne' },
   { id: 'ratopati',  name: 'रातोपाटी',                url: 'https://www.ratopati.com/feed',                  section: 'nepal', lang: 'ne' },
-  { id: 'nagarik',   name: 'नागरिक',                  url: 'https://nagariknews.nagariknetwork.com/feed',    section: 'nepal', lang: 'ne' },
   { id: 'rajdhani',  name: 'राजधानी',                 url: 'https://rajdhanidaily.com/feed/',                section: 'nepal', lang: 'ne' },
   { id: 'arthasarokar', name: 'अर्थ सरोकार',          url: 'https://arthasarokar.com/feed',                  section: 'nepal', lang: 'ne' },
   // World
@@ -72,16 +72,16 @@ const SOURCES = [
   { id: 'npr',       name: 'NPR',                   url: 'https://feeds.npr.org/1004/rss.xml',             section: 'world', lang: 'en' },
   { id: 'france24',  name: 'France 24',             url: 'https://www.france24.com/en/rss',                section: 'world', lang: 'en' },
   // Technology
-  { id: 'kp-tech',   name: 'Kathmandu Post Tech',   url: 'https://kathmandupost.com/rss/science-technology', section: 'tech', lang: 'en' },
-  { id: 'techlekh',  name: 'TechLekh',              url: 'https://techlekh.com/feed/',                     section: 'tech', lang: 'en' },
   { id: 'techpana',  name: 'TechPana',              url: 'https://techpana.com/feed/',                     section: 'tech', lang: 'en' },
-  { id: 'gadgetbyte',name: 'GadgetByte Nepal',      url: 'https://www.gadgetbytenepal.com/feed/',          section: 'tech', lang: 'en' },
   { id: 'techcrunch',name: 'TechCrunch',            url: 'https://techcrunch.com/feed/',                   section: 'tech', lang: 'en' },
   { id: 'wired',     name: 'WIRED',                 url: 'https://www.wired.com/feed/rss',                 section: 'tech', lang: 'en' },
   { id: 'verge',     name: 'The Verge',             url: 'https://www.theverge.com/rss/index.xml',         section: 'tech', lang: 'en' },
+  { id: 'arstechnica', name: 'Ars Technica',       url: 'https://feeds.arstechnica.com/arstechnica/index', section: 'tech', lang: 'en' },
   // Geomatics / GIS
   { id: 'gislounge', name: 'GIS Lounge',            url: 'https://www.gislounge.com/feed/',                section: 'geo', lang: 'en' },
   { id: 'geoworld',  name: 'Geospatial World',      url: 'https://www.geospatialworld.net/feed/',          section: 'geo', lang: 'en' },
+  { id: 'geoawesome', name: 'Geoawesomeness',      url: 'https://geoawesomeness.com/feed/',               section: 'geo', lang: 'en' },
+  { id: 'nasa-eo',   name: 'NASA Earth Observatory', url: 'https://earthobservatory.nasa.gov/feeds/earth-observatory.rss', section: 'geo', lang: 'en' },
 ];
 
 /* ------------------------------------------------------------------ *

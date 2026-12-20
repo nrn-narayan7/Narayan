@@ -4,8 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Articles - Narayan Tripathi</title>
-  <meta name="description" content="Search the latest articles from Nepal and around the world. Featured stories, updated daily, opening on the original publisher's website.">
+  <meta name="description" content="A research library of scholarly articles on GIS, remote sensing, land administration, surveying and the Himalaya. Search papers by title, author or journal; each opens on the original publisher page.">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="news-styles.css">
   <link rel="stylesheet" href="articles-styles.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,7 +17,7 @@
   <script src="js/image-fallback.js"></script>
   <link href="img/icon.png" rel="icon">
 </head>
-<body>
+<body class="ar-page">
   <header class="site-header">
     <div class="container">
       <div class="logo">
@@ -38,61 +39,101 @@
     </div>
   </header>
 
-  <section class="page-header">
-    <div class="container">
-      <h1 class="animate__animated animate__fadeInDown">Articles</h1>
+  <!-- Hero: search first -->
+  <section class="ar-hero">
+    <div class="container ar-hero__inner">
+      <span class="nw-eyebrow"><i class="fas fa-graduation-cap" aria-hidden="true"></i> Research library</span>
+      <h1>Articles</h1>
+      <p class="ar-lede">Peer-reviewed research and scholarly articles on GIS, remote sensing, land administration, surveying and the Himalaya. Every paper opens on its publisher&rsquo;s page through its DOI.</p>
+
+      <form class="ar-search" id="ar-form" role="search" autocomplete="off">
+        <label class="ar-sr" for="ar-q">Search research articles</label>
+        <i class="fas fa-search ar-search__icon" aria-hidden="true"></i>
+        <input id="ar-q" type="search" placeholder="Search title, author, journal or topic…" spellcheck="false">
+        <button type="button" id="ar-clear" class="ar-search__clear" aria-label="Clear search" hidden><i class="fas fa-times"></i></button>
+        <kbd class="ar-search__hint" aria-hidden="true">/</kbd>
+      </form>
+
+      <div class="ar-topics" id="ar-topics" hidden>
+        <span class="ar-topics__label"><i class="fas fa-tags" aria-hidden="true"></i> Popular subjects</span>
+        <div class="ar-topics__list" id="ar-topics-list"></div>
+      </div>
+
+      <div class="ar-live">
+        <span class="nc-live" id="ar-live"><span class="nc-live__dot"></span><span id="ar-status">Connecting…</span></span>
+        <button type="button" class="nc-btn nc-btn--primary" id="ar-refresh"><i class="fas fa-sync-alt" aria-hidden="true"></i><span>Refresh</span></button>
+        <label class="nc-switch" title="Check for newly published research every few minutes">
+          <input type="checkbox" id="ar-auto" checked>
+          <span class="nc-switch__ui" aria-hidden="true"></span>
+          <span>Auto-refresh</span>
+        </label>
+      </div>
+
+      <dl class="ar-stats" id="ar-stats" hidden>
+        <div><dt>Papers</dt><dd id="ar-stat-papers">0</dd></div>
+        <div><dt>Journals</dt><dd id="ar-stat-journals">0</dd></div>
+        <div><dt>Open access</dt><dd id="ar-stat-oa">0%</dd></div>
+        <div><dt>New this week</dt><dd id="ar-stat-new">0</dd></div>
+      </dl>
     </div>
   </section>
 
-  <main class="contents-section">
-    <div class="container">
-      <p class="ar-intro">Search headlines from Nepal and around the world, refreshed several times a day. Every article opens on the publisher's own website.</p>
-
-      <!-- Search + filters -->
-      <section class="ar-panel" aria-label="Search articles">
-        <form class="ar-search" id="ar-form" role="search" autocomplete="off">
-          <label class="ar-sr" for="ar-q">Search articles</label>
-          <i class="fas fa-search ar-search__icon" aria-hidden="true"></i>
-          <input id="ar-q" type="search" placeholder="Search articles…  try “budget”, “climate” or “बजेट”" spellcheck="false">
-          <button type="button" id="ar-clear" class="ar-search__clear" aria-label="Clear search" hidden><i class="fas fa-times"></i></button>
-          <kbd class="ar-search__hint" aria-hidden="true">/</kbd>
-        </form>
-
-        <div class="ar-chips" id="ar-chips" role="group" aria-label="Section"></div>
-
-        <div class="ar-filters">
-          <label class="ar-select"><span>Source</span>
-            <select id="ar-source"><option value="">All sources</option></select>
-          </label>
-          <label class="ar-select"><span>Language</span>
-            <select id="ar-lang">
-              <option value="">Any language</option>
-              <option value="en">English</option>
-              <option value="ne">नेपाली</option>
-            </select>
-          </label>
-          <label class="ar-select"><span>Date</span>
-            <select id="ar-range">
-              <option value="">Any time</option>
-              <option value="1">Last 24 hours</option>
-              <option value="7">Last 7 days</option>
-              <option value="30">Last 30 days</option>
-            </select>
-          </label>
-          <label class="ar-select"><span>Sort by</span>
-            <select id="ar-sort">
-              <option value="new">Newest first</option>
-              <option value="rel">Best match</option>
-            </select>
-          </label>
+  <!-- Sticky toolbar -->
+  <div class="ar-toolbar" id="ar-toolbar">
+    <div class="container ar-toolbar__inner">
+      <div class="ar-chips" id="ar-chips" role="group" aria-label="Subject"></div>
+      <div class="ar-toolbar__right">
+        <button type="button" class="nc-btn ar-filter-btn" id="ar-filter-btn" aria-expanded="false" aria-controls="ar-filters">
+          <i class="fas fa-sliders-h" aria-hidden="true"></i><span>Filters</span><span class="ar-filter-count" id="ar-filter-count" hidden></span>
+        </button>
+        <div class="ar-view" role="group" aria-label="Layout">
+          <button type="button" id="ar-view-grid" class="is-on" aria-label="Grid view" aria-pressed="true"><i class="fas fa-th-large"></i></button>
+          <button type="button" id="ar-view-list" aria-label="List view" aria-pressed="false"><i class="fas fa-list"></i></button>
         </div>
-      </section>
+      </div>
+    </div>
+    <div class="container">
+      <div class="ar-filters" id="ar-filters" hidden>
+        <label class="ar-select"><span>Journal</span>
+          <select id="ar-journal"><option value="">All journals</option></select>
+        </label>
+        <label class="ar-select"><span>Year</span>
+          <select id="ar-year"><option value="">Any year</option></select>
+        </label>
+        <label class="ar-select"><span>Access</span>
+          <select id="ar-access">
+            <option value="">All papers</option>
+            <option value="oa">Open access only</option>
+          </select>
+        </label>
+        <label class="ar-select"><span>Type</span>
+          <select id="ar-type">
+            <option value="">Articles &amp; preprints</option>
+            <option value="article">Journal articles</option>
+            <option value="preprint">Preprints</option>
+          </select>
+        </label>
+        <label class="ar-select"><span>Sort by</span>
+          <select id="ar-sort">
+            <option value="new">Newest first</option>
+            <option value="cited">Most cited</option>
+            <option value="rel">Best match</option>
+          </select>
+        </label>
+        <button type="button" class="ar-reset" id="ar-reset">Reset all</button>
+      </div>
+    </div>
+  </div>
 
+  <main class="ar-main">
+    <div class="container">
       <!-- Featured -->
       <section class="ar-featured" id="ar-featured" aria-labelledby="ar-featured-title" hidden>
         <div class="ar-head">
-          <h2 id="ar-featured-title">Featured today</h2>
-          <span class="ar-head__note">Top stories, picked automatically each update</span>
+          <div>
+            <h2 id="ar-featured-title">Highly cited</h2>
+            <p id="ar-featured-sub">Influential recent papers in this library, ranked by citations.</p>
+          </div>
         </div>
         <div class="ar-featured__grid" id="ar-featured-grid"></div>
       </section>
@@ -100,28 +141,72 @@
       <!-- Results -->
       <section aria-labelledby="ar-results-title">
         <div class="ar-head">
-          <h2 id="ar-results-title">Latest articles</h2>
+          <div><h2 id="ar-results-title">Latest research</h2></div>
           <span class="ar-count" id="ar-count" role="status" aria-live="polite"></span>
         </div>
         <div class="ar-grid" id="ar-grid">
-          <p class="ar-state"><i class="fas fa-spinner fa-pulse"></i> Loading articles…</p>
+          <div class="nc-skel"></div><div class="nc-skel"></div><div class="nc-skel"></div>
         </div>
         <div class="ar-more">
-          <button type="button" class="button" id="ar-more" hidden>Show more articles</button>
+          <button type="button" class="button" id="ar-more" hidden>Show more papers</button>
         </div>
-        <p class="ar-foot" id="ar-foot">
-          Headlines, short summaries and links come from each publisher's public RSS feed. Full articles open on the original website.
-        </p>
       </section>
+
+      <!-- Worldwide search -->
+      <section class="ar-world" id="ar-world" aria-labelledby="ar-world-title" hidden>
+        <div class="ar-world__box">
+          <div class="ar-world__txt">
+            <h2 id="ar-world-title">Search all published research</h2>
+            <p id="ar-world-note">This library covers a focused set of topics. To search the full OpenAlex catalogue of scholarly work, use the button.</p>
+          </div>
+          <button type="button" class="button" id="ar-world-btn"><i class="fas fa-globe" aria-hidden="true"></i>&nbsp; <span id="ar-world-btn-text">Search worldwide</span></button>
+        </div>
+        <div class="ar-grid" id="ar-world-grid"></div>
+      </section>
+
+      <p class="ar-foot" id="ar-foot">Paper metadata comes from OpenAlex, an open catalogue of scholarly work. Titles, authors and abstracts belong to their publishers. Each paper opens on the original page.</p>
     </div>
   </main>
 
   <footer class="site-footer">
-    <div class="container">
-      <p>© 2026 Narayan Prasad Tripathi. All Rights Reserved.</p>
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="footer-logo" href="index.html"><img src="images/narayan_profile.png" alt="Narayan Tripathi"><span>Narayan Prasad Tripathi</span></a>
+        <p>Geomatics engineer &amp; GIS specialist from Nepal. Surveying, spatial data, and Loksewa preparation resources.</p>
+      </div>
+      <nav class="footer-col" aria-label="Explore">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="loksewa.html">Loksewa Prep</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-col" aria-label="Read">
+        <h4>Read</h4>
+        <ul>
+          <li><a href="articles.html">Articles</a></li>
+          <li><a href="news.html">News</a></li>
+          <li><a href="articles.html?topic=gis">GIS research</a></li>
+          <li><a href="articles.html?topic=nepal">Nepal research</a></li>
+        </ul>
+      </nav>
+      <div class="footer-col">
+        <h4>Get in touch</h4>
+        <ul>
+          <li><a href="mailto:er.narayantripathi@gmail.com">er.narayantripathi@gmail.com</a></li>
+          <li><a href="tel:+9779846909172">+977-9846909172</a></li>
+          <li><a href="https://www.linkedin.com/in/er-narayan/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container"><p>© 2026 Narayan Prasad Tripathi. All Rights Reserved.</p></div>
     </div>
   </footer>
 
+  <script src="js/news-core.js"></script>
   <script src="js/articles.js"></script>
   <script src="js/animations.js"></script>
 </body>

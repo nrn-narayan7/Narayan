@@ -6,6 +6,7 @@
     <title>Home - Narayan Tripathi</title>
     <meta name="description" content="Narayan Prasad Tripathi — Geomatics Engineer & GIS Specialist. Survey Officer at Guthi Sansthan, working across GIS, cadastral survey and remote sensing.">
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="news-styles.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -124,35 +125,16 @@
         </div>
     </section>
 
-    <section class="latest-news-section">
+    <section class="latest-news-section" id="home-news">
         <div class="container">
             <h2 class="section-heading animate__animated animate__fadeInUp">Latest News</h2>
-            <div class="news-preview">
-                <div class="news-card animate__animated animate__fadeIn">
-                    <div class="news-image">
-                        <img src="https://images.unsplash.com/photo-1558799401-7c3f139af685?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1374&q=80" alt="Kathmandu Valley Mapping">
-                    </div>
-                    <div class="news-content">
-                        <span class="news-category">In Nepal</span>
-                        <h3>Kathmandu Valley Mapping Project Completes High-Resolution Survey</h3>
-                        <p>A collaborative project has completed a high-resolution mapping survey of the Kathmandu Valley, providing valuable data for urban planning and disaster management.</p>
-                        <a href="news.html" class="read-more">Read More</a>
-                    </div>
-                </div>
-                <div class="news-card animate__animated animate__fadeIn">
-                    <div class="news-image">
-                        <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1472&q=80" alt="AI Map Updates">
-                    </div>
-                    <div class="news-content">
-                        <span class="news-category">What's Buzzing</span>
-                        <h3>AI-Powered Image Recognition for Automated Map Updates</h3>
-                        <p>New AI systems can automatically detect and categorize changes in satellite imagery, enabling faster and more accurate map updates.</p>
-                        <a href="news.html" class="read-more">Read More</a>
-                    </div>
-                </div>
+            <p class="hn-sub"><span class="nc-live is-ok" id="hn-live"><span class="nc-live__dot"></span><span id="hn-status">Loading the latest headlines…</span></span></p>
+            <div class="hn-grid" id="hn-grid" aria-live="polite">
+                <div class="nc-skel hn-skel"></div><div class="nc-skel hn-skel"></div><div class="nc-skel hn-skel"></div>
             </div>
             <div class="view-all-news animate__animated animate__fadeInUp">
                 <a href="news.html" class="button">View All News</a>
+                <a href="articles.html" class="button button-outline">Browse Research</a>
             </div>
         </div>
     </section>
@@ -168,13 +150,47 @@
     </section>
 
     <footer class="site-footer">
-        <div class="container">
-            <p>© 2026 Narayan Prasad Tripathi. All Rights Reserved.</p>
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <a class="footer-logo" href="index.html"><img src="images/narayan_profile.png" alt="Narayan Tripathi"><span>Narayan Prasad Tripathi</span></a>
+          <p>Geomatics engineer &amp; GIS specialist from Nepal. Surveying, spatial data, and Loksewa preparation resources.</p>
         </div>
+        <nav class="footer-col" aria-label="Explore">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="loksewa.html">Loksewa Prep</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="Read">
+          <h4>Read</h4>
+          <ul>
+            <li><a href="articles.html">Articles</a></li>
+            <li><a href="news.html">News</a></li>
+            <li><a href="articles.html?topic=gis">GIS research</a></li>
+            <li><a href="articles.html?topic=nepal">Nepal research</a></li>
+          </ul>
+        </nav>
+        <div class="footer-col">
+          <h4>Get in touch</h4>
+          <ul>
+            <li><a href="mailto:er.narayantripathi@gmail.com">er.narayantripathi@gmail.com</a></li>
+            <li><a href="tel:+9779846909172">+977-9846909172</a></li>
+            <li><a href="https://www.linkedin.com/in/er-narayan/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="container"><p>© 2026 Narayan Prasad Tripathi. All Rights Reserved.</p></div>
+      </div>
     </footer>
 
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <script src="js/script.js"></script>
+    <script src="js/news-core.js"></script>
+    <script src="js/home-news.js"></script>
     <script src="js/animations.js"></script>
 </body>
 </html>

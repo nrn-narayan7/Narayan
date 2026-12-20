@@ -1,28 +1,22 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>News - Narayan Tripathi</title>
+  <meta name="description" content="Trending news from Nepal and the world, updated through the day. Every story opens on the original publisher's website.">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="news-styles.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="animations.css">
   <script src="js/clean-url.js"></script>
   <script src="js/image-fallback.js"></script>
   <link href="img/icon.png" rel="icon">
-  <style>
-    /* tiny tweak for dark toggle
-    .theme-toggle { background:#0f172a; color:#fff; border:none; padding:8px 12px; border-radius:8px; cursor:pointer; }
-    .theme-toggle i { margin-right:6px; } */
-  </style>
 </head>
-<body>
+<body class="nw-page">
   <header class="site-header">
     <div class="container">
       <div class="logo">
@@ -38,169 +32,123 @@
           <li><a href="contact.html">Contact</a></li>
         </ul>
       </nav>
-    <div class="get-started">
-        <!-- <button id="toggleTheme" class="theme-toggle"><i class="fas fa-moon"></i> Theme</button> -->
+      <div class="get-started">
         <a href="contact.html" class="button">Get Started</a>
-      </div> 
+      </div>
     </div>
   </header>
 
-  <section class="page-header">
-    <div class="container">
-      <h1 class="animate__animated animate__fadeInDown">News</h1>
+  <!-- Masthead -->
+  <section class="nw-masthead">
+    <div class="container nw-masthead__inner">
+      <div class="nw-masthead__text">
+        <span class="nw-eyebrow"><i class="fas fa-broadcast-tower"></i> The newsroom</span>
+        <h1>News</h1>
+        <p class="nw-lede">What Nepal and the world are reading right now. Stories are ranked by how many outlets are reporting them, and every one opens on the publisher's own website.</p>
+      </div>
+
+      <div class="nw-live" aria-live="polite">
+        <div class="nw-live__status">
+          <span class="nc-live" id="nw-live"><span class="nc-live__dot"></span><span id="nw-status">Connecting…</span></span>
+        </div>
+        <div class="nw-live__controls">
+          <button type="button" class="nc-btn nc-btn--primary" id="nw-refresh">
+            <i class="fas fa-sync-alt" aria-hidden="true"></i><span>Refresh</span>
+          </button>
+          <label class="nc-switch" title="Check for new stories every few minutes">
+            <input type="checkbox" id="nw-auto" checked>
+            <span class="nc-switch__ui" aria-hidden="true"></span>
+            <span>Auto-refresh</span>
+          </label>
+        </div>
+        <div class="nw-live__date" id="nw-date"></div>
+      </div>
     </div>
   </section>
 
-  <section class="trending-section" id="trending" aria-labelledby="tr-title">
+  <!-- Latest headlines ticker -->
+  <div class="nw-ticker" id="nw-ticker" hidden>
+    <span class="nw-ticker__label"><i class="fas fa-bolt" aria-hidden="true"></i> Latest</span>
+    <div class="nw-ticker__viewport"><div class="nw-ticker__track" id="nw-ticker-track"></div></div>
+  </div>
+
+  <main class="nw-main">
     <div class="container">
-      <div class="tr-head">
+
+      <!-- Top stories -->
+      <section class="nw-hero" id="nw-hero" aria-label="Top stories">
+        <div class="nc-skel nw-hero__lead"></div>
+        <div class="nw-hero__side"><div class="nc-skel"></div><div class="nc-skel"></div></div>
+      </section>
+
+      <!-- Trending -->
+      <section class="nw-block" id="nw-trending" aria-labelledby="nw-trend-title">
+        <div class="nw-block__head">
+          <div>
+            <h2 id="nw-trend-title"><i class="fas fa-fire" aria-hidden="true"></i> Trending now</h2>
+            <p>The most widely reported stories of the last three days.</p>
+          </div>
+          <div class="nw-tabs" id="nw-tabs" role="tablist" aria-label="Trending region"></div>
+        </div>
+        <ol class="nw-trend" id="nw-trend-list"></ol>
+      </section>
+
+      <!-- Latest by desk -->
+      <div id="nw-rows"></div>
+
+      <!-- Research CTA -->
+      <section class="nw-cta">
         <div>
-          <h2 id="tr-title"><i class="fas fa-fire"></i>Trending now</h2>
-          <p class="tr-sub">The stories most outlets are covering right now, in Nepal and around the world. Each one opens on the original website.</p>
+          <h2>Want more than the headlines?</h2>
+          <p>Browse the research library: peer-reviewed papers on GIS, remote sensing, land administration and the Himalaya.</p>
         </div>
-        <div class="tr-tabs" id="tr-tabs" role="tablist" aria-label="Trending region"></div>
-      </div>
-      <div id="tr-body"><div class="loading-spinner"><i class="fas fa-spinner fa-pulse"></i><p>Loading trending stories...</p></div></div>
-      <div class="tr-foot">
-        <span id="tr-stamp"></span>
-        <a href="articles.html">Search all articles <i class="fas fa-arrow-right"></i></a>
-      </div>
-      <hr class="tr-divider">
+        <a class="button" href="articles.html"><i class="fas fa-graduation-cap" aria-hidden="true"></i>&nbsp; Open the research library</a>
+      </section>
+
+      <p class="nw-foot" id="nw-foot">Headlines, short summaries and links come from each publisher's public RSS feed. Full stories open on the original website.</p>
     </div>
-  </section>
-
-  <section class="contents-section">
-    <div class="container">
-      <h2 class="section-heading animate__animated animate__fadeInUp">Technology &amp; Geospatial Desk</h2>
-
-      <div class="search-container animate__animated animate__fadeInUp">
-        <div class="search-box">
-          <input type="text" id="news-search" placeholder="Search tech &amp; geospatial articles...">
-          <button id="search-button"><i class="fas fa-search"></i></button>
-        </div>
-        <div class="search-filters">
-          <select id="topic-filter">
-            <option value="all">All Topics</option>
-            <option value="geomatics">Geomatics</option>
-            <option value="ai">AI & Machine Learning</option>
-            <option value="remote-sensing">Remote Sensing</option>
-            <option value="gis">GIS</option>
-            <option value="technology">Technology</option>
-            <option value="drone">Drone Technology</option>
-            <option value="lidar">LiDAR</option>
-            <option value="photogrammetry">Photogrammetry</option>
-            <option value="spatial-analysis">Spatial Analysis</option>
-            <option value="cartography">Cartography</option>
-            <option value="other">Other</option>
-          </select>
-          <select id="date-filter">
-            <option value="all">All Time</option>
-            <option value="today">Today</option>
-            <option value="week">This Week</option>
-            <option value="month">This Month</option>
-            <option value="year">This Year</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="news-refresh-bar">
-        <button id="refresh-news" class="refresh-button">
-          <i class="fas fa-sync-alt"></i> Refresh Content
-        </button>
-        <div id="refresh-notification" class="refresh-notification">
-          <i class="fas fa-info-circle"></i>
-          <span id="notification-message">Refreshing content...</span>
-        </div>
-        <div class="last-updated">
-          Last updated: <span id="last-updated-time">Just now</span>
-        </div>
-      </div>
-
-      <div class="news-feed-container">
-        <div id="news-feed" class="news-feed">
-          <div class="loading-spinner">
-            <i class="fas fa-spinner fa-pulse"></i>
-            <p>Loading latest news...</p>
-          </div>
-        </div>
-
-        <div class="news-info animate__animated animate__fadeInUp">
-          <div class="news-update-info">
-            <i class="fas fa-sync-alt"></i>
-            <p>News articles automatically update daily with the latest information from trusted sources.</p>
-          </div>
-
-          <div class="news-sources">
-            <h3>Featured Sources</h3>
-            <ul>
-              <li><a href="https://www.gislounge.com/" target="_blank">GIS Lounge</a></li>
-              <li><a href="https://www.geospatialworld.net/" target="_blank">Geospatial World</a></li>
-              <li><a href="https://www.directionsmag.com/" target="_blank">Directions Magazine</a></li>
-              <li><a href="https://www.gim-international.com/" target="_blank">GIM International</a></li>
-              <li><a href="https://www.xyht.com/" target="_blank">xyHt</a></li>
-              <li><a href="https://kathmandupost.com/science-technology" target="_blank">Kathmandu Post Tech</a></li>
-              <li><a href="https://techlekh.com/" target="_blank">TechLekh</a></li>
-              <li><a href="https://techpana.com/" target="_blank">TechPana</a></li>
-              <li><a href="https://www.gadgetbytenepal.com/" target="_blank">Gadget Byte Nepal</a></li>
-              <li><a href="https://techcrunch.com/" target="_blank">TechCrunch</a></li>
-              <li><a href="https://www.engadget.com/" target="_blank">Engadget</a></li>
-              <li><a href="https://www.wired.com/" target="_blank">WIRED</a></li>
-              <li><a href="https://www.theverge.com/" target="_blank">The Verge</a></li>
-              <li><a href="https://www.esri.com/" target="_blank">ESRI</a></li>
-              <li><a href="https://www.fig.net/" target="_blank">FIG</a></li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="newsletter-section">
-    <div class="container">
-      <div class="newsletter-container animate__animated animate__fadeInUp">
-        <h2>Subscribe to My Newsletter</h2>
-        <p>Get the latest articles, news, and updates delivered directly to your inbox.</p>
-
-        <form id="newsletterForm" class="newsletter-form">
-          <div class="form-group">
-            <input type="email" id="newsletter-email" placeholder="Your Email Address" required>
-            <button type="submit" class="button">Subscribe</button>
-          </div>
-          <div id="newsletter-status"></div>
-        </form>
-      </div>
-    </div>
-  </section>
+  </main>
 
   <footer class="site-footer">
-    <div class="container">
-      <p>© 2026 Narayan Prasad Tripathi. All Rights Reserved.</p>
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="footer-logo" href="index.html"><img src="images/narayan_profile.png" alt="Narayan Tripathi"><span>Narayan Prasad Tripathi</span></a>
+        <p>Geomatics engineer &amp; GIS specialist from Nepal. Surveying, spatial data, and Loksewa preparation resources.</p>
+      </div>
+      <nav class="footer-col" aria-label="Explore">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="loksewa.html">Loksewa Prep</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-col" aria-label="Read">
+        <h4>Read</h4>
+        <ul>
+          <li><a href="articles.html">Articles</a></li>
+          <li><a href="news.html">News</a></li>
+          <li><a href="articles.html?topic=gis">GIS research</a></li>
+          <li><a href="articles.html?topic=nepal">Nepal research</a></li>
+        </ul>
+      </nav>
+      <div class="footer-col">
+        <h4>Get in touch</h4>
+        <ul>
+          <li><a href="mailto:er.narayantripathi@gmail.com">er.narayantripathi@gmail.com</a></li>
+          <li><a href="tel:+9779846909172">+977-9846909172</a></li>
+          <li><a href="https://www.linkedin.com/in/er-narayan/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container"><p>© 2026 Narayan Prasad Tripathi. All Rights Reserved.</p></div>
     </div>
   </footer>
 
-  <script>
-    // Theme toggle
-    (function() {
-      const btn = document.getElementById('toggleTheme');
-      const init = localStorage.getItem('theme') || 'light';
-      if (init === 'dark') document.body.classList.add('dark');
-      btn?.addEventListener('click', () => {
-        document.body.classList.toggle('dark');
-        localStorage.setItem('theme', document.body.classList.contains('dark') ? 'dark' : 'light');
-      });
-    })();
-  </script>
-
-  <!-- Load feeds (no CORS) then the news engine -->
-  <script src="js/trending.js"></script>
-  <script src="js/feeds.js"></script>
-  <script src="js/news-feed.js"></script>
-  <!-- Keep your existing scripts if needed -->
-  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-  <!-- <script src="js/script.js"></script> -->
+  <script src="js/news-core.js"></script>
+  <script src="js/newsroom.js"></script>
   <script src="js/animations.js"></script>
-  <!-- <script src="js/article-viewer.js"></script> -->
-  <!-- <script src="js/news-backend.js"></script> -->
-  <script src="js/image-fallback.js"></script>
 </body>
 </html>
