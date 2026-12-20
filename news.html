@@ -63,6 +63,48 @@
         </div>
         <div class="nw-live__date" id="nw-date"></div>
       </div>
+
+      <form class="nw-search" id="nw-search-form" role="search" autocomplete="off">
+        <div class="nw-search__box">
+          <i class="fas fa-search nw-search__icon" aria-hidden="true"></i>
+          <label class="ar-sr" for="nw-q">Search news from the whole web</label>
+          <input id="nw-q" type="search" placeholder="Search news worldwide&hellip;" maxlength="120" spellcheck="false">
+          <button type="button" class="nw-search__clear" id="nw-q-clear" aria-label="Clear search" hidden><i class="fas fa-times"></i></button>
+          <button type="submit" class="button nw-search__go">Search</button>
+        </div>
+        <div class="nw-search__opts">
+          <label>Time
+            <select id="nw-s-time">
+              <option value="1d">Past 24 hours</option>
+              <option value="7d" selected>Past week</option>
+              <option value="30d">Past month</option>
+              <option value="">Any time</option>
+            </select>
+          </label>
+          <label>Language
+            <select id="nw-s-lang">
+              <option value="">All languages</option>
+              <option value="en">English</option>
+              <option value="ne">&#2344;&#2375;&#2346;&#2366;&#2354;&#2368;</option>
+            </select>
+          </label>
+          <label>Region
+            <select id="nw-s-region">
+              <option value="">Worldwide</option>
+              <option value="nepal">Nepal</option>
+            </select>
+          </label>
+          <span class="nw-search__chips" id="nw-s-chips">
+            <span>Try</span>
+            <button type="button" data-q="Nepal budget">Nepal budget</button>
+            <button type="button" data-q="earthquake">earthquake</button>
+            <button type="button" data-q="artificial intelligence">AI</button>
+            <button type="button" data-q="cricket">cricket</button>
+            <button type="button" data-q="&#2346;&#2381;&#2352;&#2343;&#2366;&#2344;&#2350;&#2344;&#2381;&#2340;&#2381;&#2352;&#2368;">&#2346;&#2381;&#2352;&#2343;&#2366;&#2344;&#2350;&#2344;&#2381;&#2340;&#2381;&#2352;&#2368;</button>
+          </span>
+        </div>
+        <p class="nw-search__hint">Searches our feeds plus the wider web (GDELT and Google News), newest first. Every story opens on the publisher&rsquo;s own site.</p>
+      </form>
     </div>
   </section>
 
@@ -75,6 +117,21 @@
   <main class="nw-main">
     <div class="container">
 
+      <!-- Search results (shown instead of the browse view while searching) -->
+      <section class="nw-results" id="nw-results" aria-labelledby="nw-r-title" hidden>
+        <div class="nw-block__head">
+          <div>
+            <h2 id="nw-r-title">Search results</h2>
+            <p id="nw-r-sub" role="status" aria-live="polite"></p>
+          </div>
+          <button type="button" class="nc-btn" id="nw-r-back"><i class="fas fa-arrow-left" aria-hidden="true"></i><span>Back to headlines</span></button>
+        </div>
+        <div class="nw-notes" id="nw-r-notes"></div>
+        <div class="nw-grid" id="nw-r-grid"></div>
+        <div class="ar-more"><button type="button" class="button" id="nw-r-more" hidden>Show more stories</button></div>
+      </section>
+
+      <div class="nw-browse" id="nw-browse">
       <!-- Top stories -->
       <section class="nw-hero" id="nw-hero" aria-label="Top stories">
         <div class="nc-skel nw-hero__lead"></div>
@@ -104,6 +161,8 @@
         </div>
         <a class="button" href="articles.html"><i class="fas fa-graduation-cap" aria-hidden="true"></i>&nbsp; Open the research library</a>
       </section>
+
+      </div>
 
       <p class="nw-foot" id="nw-foot">Headlines, short summaries and links come from each publisher's public RSS feed. Full stories open on the original website.</p>
     </div>
@@ -148,6 +207,7 @@
   </footer>
 
   <script src="js/news-core.js?v=20261220"></script>
+  <script src="js/news-search.js?v=20261220"></script>
   <script src="js/newsroom.js?v=20261220"></script>
   <script src="js/animations.js?v=20261220"></script>
 </body>

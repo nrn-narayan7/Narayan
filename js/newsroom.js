@@ -175,7 +175,7 @@
   var feed = new C.Feed({
     interval: 180000,
     onData: function (st, info) {
-      state = st;
+      state = st; C.shared = st;
       if (!info.first && info.newItems.length) {
         info.newItems.forEach(function (a) { newIds.add(a.id); });
         C.toast(info.newItems.length + (info.newItems.length === 1 ? ' new story' : ' new stories') + ' added', {
