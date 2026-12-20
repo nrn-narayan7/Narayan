@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sports - Narayan Tripathi</title>
+  <meta name="description" content="Live scores, fixtures and results across football, cricket, basketball, NFL, tennis, MMA, golf and F1. Follow your favourite sports and teams and see their scores first.">
+  <link rel="stylesheet" href="styles.css?v=20261220">
+  <link rel="stylesheet" href="news-styles.css?v=20261220">
+  <link rel="stylesheet" href="sports-styles.css?v=20261220">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="animations.css?v=20261220">
+  <script src="js/clean-url.js?v=20261220"></script>
+  <script src="js/image-fallback.js?v=20261220"></script>
+  <link href="img/icon.png" rel="icon">
+</head>
+<body class="nw-page sp-page">
+  <header class="site-header">
+    <div class="container">
+      <div class="logo">
+        <a href="index.html"><img src="images/narayan_profile.png" alt="Narayan Tripathi"></a>
+      </div>
+      <nav class="main-navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="loksewa.html">Loksewa Prep</a></li>
+          <li><a href="articles.html">Articles</a></li>
+          <li><a href="news.html">News</a></li>
+          <li><a href="sports.html" class="active">Sports</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="get-started">
+        <a href="contact.html" class="button">Get Started</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Masthead -->
+  <section class="nw-masthead sp-masthead">
+    <div class="container nw-masthead__inner">
+      <div class="nw-masthead__text">
+        <span class="nw-eyebrow"><i class="fas fa-trophy" aria-hidden="true"></i> Scoreboard</span>
+        <h1>Sports</h1>
+        <p class="nw-lede">Live scores, fixtures and results from football to cricket to F1. Follow your favourite sports and teams and their games come first.</p>
+        <div class="sp-hero-actions">
+          <button type="button" class="button" id="sp-fav-open"><span aria-hidden="true">&#9733;</span>&nbsp; My sports &amp; teams <span class="sp-badge" id="sp-fav-count" hidden></span></button>
+        </div>
+      </div>
+
+      <div class="nw-live" aria-live="polite">
+        <div class="nw-live__status">
+          <span class="nc-live" id="sp-live"><span class="nc-live__dot"></span><span id="sp-status">Connecting&hellip;</span></span>
+        </div>
+        <div class="nw-live__controls">
+          <button type="button" class="nc-btn nc-btn--primary" id="sp-refresh">
+            <i class="fas fa-sync-alt" aria-hidden="true"></i><span>Refresh</span>
+          </button>
+          <label class="nc-switch" title="Update live scores automatically">
+            <input type="checkbox" id="sp-auto" checked>
+            <span class="nc-switch__ui" aria-hidden="true"></span>
+            <span>Auto-refresh</span>
+          </label>
+        </div>
+        <div class="nw-live__date" id="sp-today"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sticky controls -->
+  <div class="sp-controls" id="sp-controls">
+    <div class="container">
+      <div class="sp-row sp-row--dates">
+        <div class="sp-dates" role="group" aria-label="Date">
+          <button type="button" class="sp-iconbtn" id="sp-prev" aria-label="Previous day">&#8249;</button>
+          <div class="sp-datechips" id="sp-datechips"></div>
+          <button type="button" class="sp-iconbtn" id="sp-next" aria-label="Next day">&#8250;</button>
+          <label class="sp-datepick" title="Pick a date">
+            <span class="ar-sr">Pick a date</span>
+            <input type="date" id="sp-date-input">
+          </label>
+        </div>
+        <div class="sp-right">
+          <div class="sp-seg" id="sp-seg" role="group" aria-label="Status">
+            <button type="button" data-st="" class="is-on" aria-pressed="true">All</button>
+            <button type="button" data-st="in" aria-pressed="false"><span class="sp-dot"></span> Live</button>
+            <button type="button" data-st="pre" aria-pressed="false">Upcoming</button>
+            <button type="button" data-st="post" aria-pressed="false">Final</button>
+          </div>
+          <label class="sp-search">
+            <span class="ar-sr">Find a team or league</span>
+            <input type="search" id="sp-q" placeholder="Find team or league&hellip;" maxlength="60" autocomplete="off" spellcheck="false">
+          </label>
+        </div>
+      </div>
+      <div class="sp-tabs" id="sp-tabs" role="tablist" aria-label="Sport"></div>
+    </div>
+  </div>
+
+  <main class="sp-main">
+    <div class="container">
+      <p class="sp-note" id="sp-note" hidden></p>
+
+      <!-- Personalise prompt (until the visitor picks favourites) -->
+      <section class="sp-prompt" id="sp-prompt" hidden>
+        <div>
+          <h2>Make it yours</h2>
+          <p>Pick your favourite sports and teams. Their scores move to the top of this page every time you visit.</p>
+        </div>
+        <button type="button" class="button" id="sp-prompt-btn"><span aria-hidden="true">&#9733;</span>&nbsp; Choose favourites</button>
+      </section>
+
+      <!-- Your scores -->
+      <section class="sp-block" id="sp-mine" aria-labelledby="sp-mine-title" hidden>
+        <div class="nw-block__head">
+          <div><h2 id="sp-mine-title"><span class="sp-star" aria-hidden="true">&#9733;</span> Your scores</h2><p id="sp-mine-sub">Games involving your teams and sports.</p></div>
+          <button type="button" class="nc-btn" id="sp-mine-edit"><span>Edit favourites</span></button>
+        </div>
+        <div class="sp-grid" id="sp-mine-grid"></div>
+        <div class="sp-next" id="sp-mine-next" hidden></div>
+      </section>
+
+      <!-- Featured & trending -->
+      <section class="sp-block" id="sp-hot" aria-labelledby="sp-hot-title" hidden>
+        <div class="nw-block__head">
+          <div><h2 id="sp-hot-title"><i class="fas fa-fire" aria-hidden="true"></i> Featured &amp; trending</h2><p>Live games, close finishes, starting soon and the biggest competitions.</p></div>
+        </div>
+        <div class="sp-hotrow" id="sp-hot-row"></div>
+      </section>
+
+      <!-- Scoreboard -->
+      <section class="sp-block" id="sp-board-wrap" aria-labelledby="sp-board-title">
+        <div class="nw-block__head">
+          <div><h2 id="sp-board-title">Scoreboard</h2><p id="sp-board-sub"></p></div>
+        </div>
+        <div id="sp-board" aria-live="polite">
+          <div class="sp-grid"><div class="nc-skel sp-skel"></div><div class="nc-skel sp-skel"></div><div class="nc-skel sp-skel"></div></div>
+        </div>
+      </section>
+
+      <p class="nw-foot" id="sp-foot">Scores and schedules come from ESPN&rsquo;s public data. Times are shown in your local time zone. Scores can lag the real game by a minute or two.</p>
+    </div>
+  </main>
+
+  <!-- Favourites dialog -->
+  <div class="sp-modal" id="sp-fav" hidden>
+    <div class="sp-modal__backdrop" data-close></div>
+    <div class="sp-modal__panel" role="dialog" aria-modal="true" aria-labelledby="sp-fav-title">
+      <div class="sp-modal__head">
+        <h2 id="sp-fav-title">My sports &amp; teams</h2>
+        <button type="button" class="sp-iconbtn" data-close aria-label="Close">&times;</button>
+      </div>
+      <div class="sp-modal__body">
+        <h3>1. Favourite sports</h3>
+        <div class="sp-sportgrid" id="sp-fav-sports"></div>
+
+        <h3>2. Favourite teams &amp; players</h3>
+        <div class="sp-selected" id="sp-fav-selected"></div>
+        <label class="sp-search sp-search--wide">
+          <span class="ar-sr">Search teams</span>
+          <input type="search" id="sp-fav-q" placeholder="Search a team, country or player&hellip;" maxlength="60" autocomplete="off" spellcheck="false">
+        </label>
+        <div class="sp-teamlist" id="sp-fav-list"></div>
+        <p class="sp-hint">The list shows teams playing around now. Can&rsquo;t find yours? Type its name and choose &ldquo;Follow&rdquo; &mdash; it will be picked up whenever it plays.</p>
+      </div>
+      <div class="sp-modal__foot">
+        <button type="button" class="ar-reset" id="sp-fav-clear">Clear all</button>
+        <button type="button" class="button" data-close>Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Standings dialog -->
+  <div class="sp-modal" id="sp-table" hidden>
+    <div class="sp-modal__backdrop" data-close></div>
+    <div class="sp-modal__panel sp-modal__panel--wide" role="dialog" aria-modal="true" aria-labelledby="sp-table-title">
+      <div class="sp-modal__head">
+        <h2 id="sp-table-title">Standings</h2>
+        <button type="button" class="sp-iconbtn" data-close aria-label="Close">&times;</button>
+      </div>
+      <div class="sp-modal__body" id="sp-table-body"></div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="footer-logo" href="index.html"><img src="images/narayan_profile.png" alt="Narayan Tripathi"><span>Narayan Prasad Tripathi</span></a>
+        <p>Geomatics engineer &amp; GIS specialist from Nepal. Surveying, spatial data, and Loksewa preparation resources.</p>
+      </div>
+      <nav class="footer-col" aria-label="Explore">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="loksewa.html">Loksewa Prep</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-col" aria-label="Read">
+        <h4>Read</h4>
+        <ul>
+          <li><a href="articles.html">Articles</a></li>
+          <li><a href="news.html">News</a></li>
+          <li><a href="sports.html">Sports</a></li>
+          <li><a href="articles.html?topic=gis">GIS research</a></li>
+          <li><a href="articles.html?topic=nepal">Nepal research</a></li>
+        </ul>
+      </nav>
+      <div class="footer-col">
+        <h4>Get in touch</h4>
+        <ul>
+          <li><a href="mailto:er.narayantripathi@gmail.com">er.narayantripathi@gmail.com</a></li>
+          <li><a href="tel:+9779846909172">+977-9846909172</a></li>
+          <li><a href="https://www.linkedin.com/in/er-narayan/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container"><p>© 2026 Narayan Prasad Tripathi. All Rights Reserved.</p></div>
+    </div>
+  </footer>
+
+  <script src="js/news-core.js?v=20261220"></script>
+  <script src="js/sports-core.js?v=20261220"></script>
+  <script src="js/sports.js?v=20261220"></script>
+  <script src="js/animations.js?v=20261220"></script>
+</body>
+</html>
