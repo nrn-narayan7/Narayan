@@ -317,3 +317,13 @@ body.sp-lock { overflow: hidden; }
     .sp-card[data-sport="cricket"] .sp-team .sp-logo { display: none; }
     .sp-card[data-sport="cricket"] .sp-team__n { font-size: 0.98rem; }
 }
+
+/* Team Nepal */
+.sp-tag--np { background: rgba(220, 20, 60, 0.18); color: #ff9db3; }
+.sp-nepal { position: relative; }
+.sp-nepal .nw-block__head h2 { color: var(--heading); }
+.sp-nepal .sp-card { border-color: rgba(220, 20, 60, 0.35); background: linear-gradient(160deg, rgba(220, 20, 60, 0.07), var(--surface)); }
+.sp-nepal .sp-card.is-live { border-color: rgba(255, 77, 79, 0.6); }
+#sp-nepal-follow[aria-pressed="true"] { border-color: var(--ochre); color: var(--ochre); }
+.sp-selchip--add { cursor: pointer; padding: 6px 12px; background: rgba(220, 20, 60, 0.12); border: 1px dashed rgba(220, 20, 60, 0.55); font: inherit; font-size: 0.88rem; color: var(--heading); }
+.sp-selchip--add:hover { background: rgba(220, 20, 60, 0.22); }

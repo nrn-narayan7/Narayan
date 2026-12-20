@@ -19,6 +19,7 @@
     datechips: $('sp-datechips'), prev: $('sp-prev'), next: $('sp-next'), dateInput: $('sp-date-input'),
     seg: $('sp-seg'), q: $('sp-q'), tabs: $('sp-tabs'), note: $('sp-note'),
     prompt: $('sp-prompt'), promptBtn: $('sp-prompt-btn'), mine: $('sp-mine'), mineGrid: $('sp-mine-grid'), mineSub: $('sp-mine-sub'), mineNext: $('sp-mine-next'), mineEdit: $('sp-mine-edit'),
+    nepal: $('sp-nepal'), nepalGrid: $('sp-nepal-grid'), nepalSub: $('sp-nepal-sub'), nepalFollow: $('sp-nepal-follow'),
     hot: $('sp-hot'), hotRow: $('sp-hot-row'), board: $('sp-board'), boardTitle: $('sp-board-title'), boardSub: $('sp-board-sub'), foot: $('sp-foot'),
     favOpen: $('sp-fav-open'), favCount: $('sp-fav-count'), fav: $('sp-fav'), favSports: $('sp-fav-sports'), favSel: $('sp-fav-selected'), favQ: $('sp-fav-q'), favList: $('sp-fav-list'), favClear: $('sp-fav-clear'),
     table: $('sp-table'), tableTitle: $('sp-table-title'), tableBody: $('sp-table-body')
@@ -230,7 +231,8 @@
     var q = norm(ui.q);
     var list = forDate(allEvents(), ui.date);
     return list.filter(function (e) {
-      if (ui.sport === '*' ? favMatchAny(e) === '' : (ui.sport && e.sport !== ui.sport)) return false;
+      if (ui.sport === 'np') { if (!SC.isNepal(e)) return false; }
+      else if (ui.sport === '*' ? favMatchAny(e) === '' : (ui.sport && e.sport !== ui.sport)) return false;
       if (ui.st && e.state !== ui.st) return false;
       if (q) {
         var hay = norm(e.league + ' ' + (e.name || '') + ' ' + (e.teams || []).map(function (t) { return t.name + ' ' + t.abbr; }).join(' ') + ' ' + (e.field || []).map(function (f) { return f.name; }).join(' '));
@@ -261,13 +263,14 @@
     els.tabs.textContent = '';
     var defs = [{ id: '', label: 'All sports', icon: '\uD83C\uDF10' }];
     if (fav.sports.length || fav.teams.length) defs.push({ id: '*', label: 'Favourites', icon: '\u2605' });
+    defs.push({ id: 'np', label: 'Nepal', icon: '\uD83C\uDFD4\uFE0F' });
     SC.SPORTS.slice().sort(function (a, b) {
       var fa = fav.sports.indexOf(a.id) >= 0 ? 0 : 1, fb = fav.sports.indexOf(b.id) >= 0 ? 0 : 1;
       return fa - fb || (counts[b.id] || 0) - (counts[a.id] || 0);
     }).forEach(function (s) { defs.push(s); });
     defs.forEach(function (s) {
-      var n = s.id === '' ? dayList.length : (s.id === '*' ? dayList.filter(function (e) { return favMatchAny(e) !== ''; }).length : (counts[s.id] || 0));
-      if (s.id && s.id !== '*' && !n && ui.sport !== s.id) return;       // hide sports with nothing today
+      var n = s.id === '' ? dayList.length : (s.id === 'np' ? dayList.filter(SC.isNepal).length : s.id === '*' ? dayList.filter(function (e) { return favMatchAny(e) !== ''; }).length : (counts[s.id] || 0));
+      if (s.id && s.id !== '*' && s.id !== 'np' && !n && ui.sport !== s.id) return;       // hide sports with nothing today
       var b = el('button', 'sp-tab' + (ui.sport === s.id ? ' is-on' : '') + (liveBy[s.id] ? ' has-live' : ''));
       b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', String(ui.sport === s.id));
       b.appendChild(el('span', 'sp-tab__ic', s.icon));
@@ -319,6 +322,7 @@
     if ((e.w || 0) >= 26) out.push({ k: 'big', t: 'Big competition' });
     if (e.state === 'in' && e.kind === 'match' && /^\d+$/.test(e.teams[0].score) && /^\d+$/.test(e.teams[1].score) &&
         Math.abs(+e.teams[0].score - +e.teams[1].score) <= (e.sport === 'basketball' || e.sport === 'football' ? 6 : 1)) out.push({ k: 'close', t: 'Close game' });
+    if (SC.isNepal(e)) out.unshift({ k: 'np', t: 'Team Nepal' });
     if (_sets && favMatch(e, _sets) === 'team') out.push({ k: 'fav', t: '\u2605 Your team' });
     return out.slice(0, 3);
   }
@@ -333,6 +337,37 @@
     els.hotRow.textContent = '';
     ranked.forEach(function (r) { els.hotRow.appendChild(card(r.e, { big: true, tags: tagsFor(r.e, now) })); });
   }
+
+  /* ---------- Team Nepal ---------- */
+  var NEPAL_KEY = 'n:nepal';
+  function nepalFollowed() { return fav.teams.some(function (t) { return t.k === NEPAL_KEY; }); }
+  function toggleNepal() {
+    if (nepalFollowed()) fav.teams = fav.teams.filter(function (t) { return t.k !== NEPAL_KEY; });
+    else fav.teams.push({ k: NEPAL_KEY, n: 'Nepal', l: '', s: '' });
+    saveFav(); renderAll(); if (!els.fav.hidden) renderFavModal();
+  }
+  function renderNepal(dayList) {
+    var show = !ui.q && (ui.sport === '' || ui.sport === 'np') && (allEvents().length > 0);
+    els.nepal.hidden = !show;
+    if (!show) return;
+    var on = nepalFollowed();
+    els.nepalFollow.setAttribute('aria-pressed', String(on));
+    els.nepalFollow.firstChild.textContent = on ? '\u2605 Following Nepal' : 'Follow Nepal';
+    var now = Date.now(), today = dayList.filter(function (e) { return SC.isNepal(e); }).sort(cmp), list, sub;
+    var dl = dayLabel(ui.date), onDay = (ui.date === todayKey() ? 'today' : /^(Yesterday|Tomorrow)$/.test(dl) ? dl.toLowerCase() : 'on ' + dl);
+    if (today.length) { list = today; sub = today.length + (today.length === 1 ? ' Nepal game ' : ' Nepal games ') + onDay + '.'; }
+    else {
+      var all = allEvents().filter(function (e) { return SC.isNepal(e) && !e.off; });
+      var next = all.filter(function (e) { return e.state !== 'post' && Date.parse(e.date) > now - 3 * 3600e3; }).sort(cmp).slice(0, 2);
+      var last = all.filter(function (e) { return e.state === 'post'; }).sort(cmp).slice(0, 2);
+      list = next.concat(last);
+      sub = list.length ? 'No Nepal game ' + onDay + ' \u2014 here are the latest and next fixtures.' : 'No Nepal fixtures on the scoreboard right now. They appear here automatically as soon as they are listed.';
+    }
+    els.nepalSub.textContent = sub;
+    els.nepalGrid.textContent = '';
+    list.forEach(function (e) { els.nepalGrid.appendChild(card(e, { tags: [{ k: 'np', t: 'Team Nepal' }] })); });
+  }
+  els.nepalFollow.addEventListener('click', toggleNepal);
 
   function leagueOrder(a, b) {
     var fa = fav.sports.indexOf(a.sport) >= 0 ? 0 : 1, fb = fav.sports.indexOf(b.sport) >= 0 ? 0 : 1;
@@ -396,6 +431,7 @@
     renderDates(); renderTabs(allDay); renderFavCount();
     var list = visible();
     renderMine(allDay.filter(function (e) { return !ui.q || list.indexOf(e) >= 0; }));
+    renderNepal(allDay);
     renderHot(list);
     renderBoard(list);
     syncSeg();
@@ -484,7 +520,8 @@
     if (extraDays[dk] || !isFar()) return;
     extraDays[dk] = 'loading';
     var wanted;
-    if (ui.sport && ui.sport !== '*') wanted = SC.LEAGUES.filter(function (l) { return l.sport === ui.sport; });
+    if (ui.sport === 'np') wanted = SC.LEAGUES.filter(function (l) { return l.sport === 'soccer' && /afc|worldq|friendly/.test(l.id); });
+    else if (ui.sport && ui.sport !== '*') wanted = SC.LEAGUES.filter(function (l) { return l.sport === ui.sport; });
     else if (fav.sports.length) wanted = SC.LEAGUES.filter(function (l) { return fav.sports.indexOf(l.sport) >= 0; });
     else wanted = SC.LEAGUES.slice().sort(function (a, b) { return b.w - a.w; }).slice(0, 10);
     wanted = wanted.slice(0, 14);
@@ -559,6 +596,11 @@
       x.addEventListener('click', function () { fav.teams = fav.teams.filter(function (f) { return f.k !== t.k; }); saveFav(); renderFavModal(); renderAll(); });
       chip.appendChild(x); els.favSel.appendChild(chip);
     });
+    if (!nepalFollowed()) {
+      var nb = el('button', 'sp-selchip sp-selchip--add'); nb.type = 'button';
+      nb.appendChild(el('span', null, '\uD83C\uDFD4\uFE0F Follow Nepal (all teams)'));
+      nb.addEventListener('click', toggleNepal); els.favSel.appendChild(nb);
+    }
     var q = norm(els.favQ.value), have = {}; fav.teams.forEach(function (t) { have[t.k] = 1; });
     var teams = knownTeams().filter(function (t) {
       if (have[t.k]) return false;
@@ -667,7 +709,7 @@
   (function init() {
     var p = new URLSearchParams(location.search);
     ui.date = /^\d{4}-\d{2}-\d{2}$/.test(p.get('date') || '') ? p.get('date') : todayKey();
-    var sp = p.get('sport'); if (sp && SPORT[sp]) ui.sport = sp;
+    var sp = p.get('sport'); if (sp && (SPORT[sp] || sp === 'np')) ui.sport = sp;
     else if (fav.sports.length || fav.teams.length) ui.sport = '';
     renderAll();
     fullRefresh(false).then(function () { if (isFar()) loadDay(ui.date); });

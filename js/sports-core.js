@@ -46,6 +46,10 @@
     { id: 'por.1',               sport: 'soccer', path: 'soccer/por.1',               name: 'Primeira Liga',         w: 8,  s: 1 },
     { id: 'conmebol.libertadores', sport: 'soccer', path: 'soccer/conmebol.libertadores', name: 'Copa Libertadores', w: 14 },
     { id: 'fifa.friendly',       sport: 'soccer', path: 'soccer/fifa.friendly',       name: 'International friendlies', w: 8 },
+    { id: 'fifa.worldq.afc',     sport: 'soccer', path: 'soccer/fifa.worldq.afc',     name: 'World Cup Qualifying \u00b7 AFC', w: 16, s: 1 },
+    { id: 'afc.asian.cup',       sport: 'soccer', path: 'soccer/afc.asian.cup',       name: 'AFC Asian Cup',         w: 18, s: 1 },
+    { id: 'afc.champions',       sport: 'soccer', path: 'soccer/afc.champions',       name: 'AFC Champions League',  w: 12, s: 1 },
+    { id: 'afc.cup',             sport: 'soccer', path: 'soccer/afc.cup',             name: 'AFC Cup',               w: 8,  s: 1 },
     { id: 'nba',                 sport: 'basketball', path: 'basketball/nba',         name: 'NBA',                   w: 26, s: 1 },
     { id: 'wnba',                sport: 'basketball', path: 'basketball/wnba',        name: 'WNBA',                  w: 12, s: 1 },
     { id: 'mens-college-basketball', sport: 'basketball', path: 'basketball/mens-college-basketball', name: 'NCAA Men\u2019s Basketball', w: 10, cap: 30 },
@@ -63,6 +67,16 @@
   ];
   var LEAGUE_BY_ID = {};
   LEAGUES.forEach(function (l) { LEAGUE_BY_ID[l.id] = l; });
+
+  /* Team Nepal: the national sides plus the well-known Nepali clubs and Nepal Premier League franchises.
+     Matched on names, because ESPN has no "country" field on a competitor. */
+  var NEPAL_RE = /\bnepal\b|kathmandu gurkhas|pokhara avengers|chitwan rhinos|biratnagar kings|janakpur bolts|lumbini lions|sudurpaschim royals|karnali yaks|manang marshyangdi|three star club|machhindra/i;
+  function isNepal(it) {
+    if (!it) return false;
+    var n = (it.teams || []).concat(it.field || []);
+    for (var i = 0; i < n.length; i++) if (NEPAL_RE.test(str(n[i].name))) return true;
+    return NEPAL_RE.test(str(it.league) + ' ' + str(it.name));
+  }
 
   /* ---------- tiny helpers ---------- */
   function str(x) { return x === undefined || x === null ? '' : String(x); }
@@ -218,9 +232,12 @@
     arr(sport.leagues).forEach(function (l) {
       if (!l || !l.id) return;
       var intl = /india|australia|england|pakistan|south africa|new zealand|sri lanka|bangladesh|west indies|afghanistan|zimbabwe|ireland|nepal|netherlands|icc|world cup|asia cup|tour of|tri-?series/i.test(str(l.name));
-      out.push({ id: 'cricket.' + l.id, num: str(l.id), sport: 'cricket', path: 'cricket/' + l.id, name: str(l.name) || 'Cricket', w: intl ? 32 : 20, dynamic: true });
+      var np = NEPAL_RE.test(str(l.name));
+      out.push({ id: 'cricket.' + l.id, num: str(l.id), sport: 'cricket', path: 'cricket/' + l.id, name: str(l.name) || 'Cricket', w: np ? 40 : (intl ? 32 : 20), dynamic: true, np: np });
     });
-    return out.slice(0, 14);
+    // Nepal series always make the cut, however many other series are on
+    out.sort(function (a, b) { return (b.np ? 1 : 0) - (a.np ? 1 : 0); });
+    return out.slice(0, 20);
   }
 
   /* ---------- standings -> { groups:[{name, cols:[], rows:[{team, logo, vals:[]}]}] } ---------- */
@@ -257,6 +274,7 @@
   function heat(it, now) {
     var t = Date.parse(it.date) || 0, mins = (t - now) / 60000, h = it.w || 5;
     if (it.off) return 0;
+    if (isNepal(it)) h += 50;                          // Nepal games are always front and centre
     if (it.state === 'in') {
       h += 60;
       if (it.kind === 'match' && it.teams.length === 2 && /^\d+$/.test(it.teams[0].score) && /^\d+$/.test(it.teams[1].score)) {
@@ -276,6 +294,6 @@
     SPORTS: SPORTS, LEAGUES: LEAGUES, LEAGUE_BY_ID: LEAGUE_BY_ID, CRICKET_HEADER: CRICKET_HEADER,
     scoreboardUrl: scoreboardUrl, standingsUrl: standingsUrl, ymd: ymd,
     normalizeScoreboard: normalizeScoreboard, normalizeStandings: normalizeStandings,
-    cricketLeaguesFromHeader: cricketLeaguesFromHeader, heat: heat
+    cricketLeaguesFromHeader: cricketLeaguesFromHeader, heat: heat, isNepal: isNepal, NEPAL_RE: NEPAL_RE
   };
 });
