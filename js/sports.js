@@ -161,7 +161,12 @@
       r.appendChild(b);
     }
     if (e.state !== 'pre' && !e.off) {
-      var sc = el('div', 'sp-team__score', t.score || '\u2013');
+      // Cricket scores can be long ("363 & 9/0 (3 ov, target 342)"): keep the runs big, the detail small.
+      var raw = t.score || '\u2013', m = /^(.*?)\s*\((.*)\)\s*$/.exec(raw);
+      var main = m && m[1] ? m[1] : raw, detail = m && m[1] ? m[2] : '';
+      var sc = el('div', 'sp-team__score' + (main.length > 6 ? ' sp-team__score--long' : ''));
+      sc.appendChild(el('span', 'sp-team__main', main));
+      if (detail) sc.appendChild(el('small', 'sp-team__det', detail));
       r.appendChild(sc);
     }
     return r;
